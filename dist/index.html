@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Resize, convert, and neatly rename product images in batches. Files stay in your browser.">
+  <meta name="theme-color" content="#f6f8f4">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Catalog Image Batch</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog-core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="index.html" aria-label="Catalog Image Batch home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Catalog Image Batch</a>
+    <span class="badge">Offline edition</span>
+  </div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">PRODUCT PHOTO WORKBENCH</p>
+        <h1 id="headline">Get your catalog <span>images ready.</span></h1>
+        <p class="lede">Resize, convert and rename a batch of product photos, then download them together. Your originals stay in your browser.</p>
+        <p><a class="text-button" href="audit/index.html">Check original image dimensions first</a></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="print p1"><div><b></b></div></div>
+        <div class="print p2"><div><b></b></div></div>
+        <div class="print p3"><div><b></b></div></div>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <p class="eyebrow small">SOURCE FILES</p>
+        <h2 id="input-title">Add product photos</h2>
+        <div id="dropzone" class="dropzone">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 17 5-5 3 3 3-4 5 6"/><circle cx="9" cy="8" r="1"/></svg>
+          <p>Drop images here</p>
+          <label for="files" class="button secondary">Choose images</label>
+          <input type="file" class="visually-hidden" id="files" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+          <span>JPEG, PNG or WebP · 30 images max</span>
+        </div>
+        <div class="input-actions"><button id="demo" type="button" class="text-button">Try 3 sample photos</button><button id="clear" type="button" class="text-button" hidden>Clear all</button></div>
+        <p class="notice" id="import-status" role="status"></p>
+        <ul class="sources" id="sources" aria-label="Queue"></ul>
+      </section>
+      <section class="panel settings-panel" aria-labelledby="settings-title">
+        <p class="eyebrow small">EXPORT SETTINGS</p>
+        <h2 id="settings-title">Give them a consistent look</h2>
+        <form id="settings">
+          <div class="controls">
+            <label>Output size<select id="preset"><option value="1200x1200">Square · 1200 × 1200</option><option value="1600x2000">Portrait · 1600 × 2000</option><option value="1600x900">Landscape · 1600 × 900</option><option value="800x800">Thumbnail · 800 × 800</option><option value="custom">Custom size</option></select></label>
+            <label>Resize mode<select id="mode"><option value="pad">Fit + white padding</option><option value="fit">Fit within limits</option><option value="crop">Fill with center crop</option></select></label>
+          </div>
+          <p id="mode-hint" class="hint">Exact canvas size with a white backdrop. Small originals are not enlarged.</p>
+          <div id="custom" class="controls" hidden>
+            <label>Width (px)<input id="width" type="number" min="64" max="2400" step="1" value="1200"></label>
+            <label>Height (px)<input id="height" type="number" min="64" max="2400" step="1" value="1200"></label>
+          </div>
+          <div class="controls export-options">
+            <label>Output format<select id="format"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></label>
+            <label id="quality-row">Image quality <output id="quality-value" for="quality">82%</output><input id="quality" type="range" min="35" max="95" step="1" value="82"></label>
+          </div>
+          <label class="prefix">Filename prefix <span class="optional">(optional)</span><input type="text" id="prefix" maxlength="56" placeholder="e.g. summer-catalog" aria-describedby="prefix-hint"></label>
+          <p class="hint" id="prefix-hint">A prefix adds a sequence, such as summer-catalog-01.webp. Leave it blank to retain cleaned names.</p>
+          <button id="run" class="button primary" type="submit" disabled>Process images</button>
+        </form>
+      </section>
+    </div>
+    <section class="panel result-panel" id="results" aria-labelledby="result-title">
+      <div class="result-head"><div><p class="eyebrow small">READY TO DOWNLOAD</p><h2 id="result-title">Your export</h2></div><button class="button primary" type="button" id="zip" hidden>Download ZIP</button></div>
+      <p id="process-status" class="notice" role="status">Processed files and size comparisons will appear here.</p>
+      <ul id="output" class="output" aria-label="Processed files" hidden></ul>
+      <ul id="problems" class="problems" aria-label="Images not processed" hidden></ul>
+    </section>
+    <section class="details">
+      <details><summary>File limits and format details</summary><p>Up to 30 JPEG, PNG or WebP images, 15 MB each and 120 MB combined. Images over 40 megapixels or with an edge over 8192 px are skipped. Animated input becomes a still; keep the source if animation matters. PNG is lossless and has no quality slider. White padding and JPEG exports flatten transparency. Re-encoding can yield a larger file. The ZIP is limited to 100 MB; try a smaller batch or lower dimensions if needed.</p></details>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Catalog Image Batch</span><span>Local processing · No account or uploads</span></footer>
+</body>
+</html>

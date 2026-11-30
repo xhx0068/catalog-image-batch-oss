@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Image Size Audit · Catalog Image Batch</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="audit.css">
+<script defer src="core.js"></script><script defer src="audit.js"></script>
+</head><body>
+<header class="top"><div class="wrap top-inner"><a class="brand" href="../index.html">Catalog Image Batch</a><span class="badge">Offline edition</span></div></header>
+<main class="wrap audit-page">
+<section class="audit-intro"><p class="eyebrow">READ-ONLY PRE-EXPORT CHECK</p><h1>Which originals are too small?</h1>
+<p class="lede">Find local product images under 500 pixels on either side. Nothing is uploaded, resized or overwritten.</p></section>
+<section class="panel" aria-labelledby="audit-title"><h2 id="audit-title">Check dimensions</h2>
+<div class="audit-controls"><label for="audit-file">Choose JPEG, PNG or WebP files</label><input id="audit-file" type="file" multiple accept=".jpeg,.jpg,.png,.webp,image/jpeg,image/png,image/webp">
+<button class="text-button" id="audit-example" type="button">Try 3 example results</button></div>
+<p class="notice">Up to 40 files, 16 MB each. Unreadable or unsupported files are listed as not checked.</p>
+<p id="audit-status" role="status">Choose local images or try the examples.</p>
+<div id="audit-results" hidden class="audit-table" tabindex="0" role="region" aria-label="Original dimensions and next steps"><table><thead><tr><th scope="col">Original file</th><th scope="col">Dimensions (px)</th><th scope="col">Size result</th><th scope="col">Next step</th></tr></thead><tbody id="audit-rows"></tbody></table></div>
+<button type="button" id="audit-download" class="button primary" disabled>Download audit CSV</button></section>
+<aside class="panel audit-note"><h2>Size is only one check</h2><p>Google Merchant Center starts enforcing a 500 × 500 px minimum for main and additional images on January 31, 2027. Check <a href="https://support.google.com/merchants/answer/16989427">Google’s announcement and Needs attention guidance</a> for products affected; Google can automatically improve some images.</p>
+<p>This tool reads local files, not your live product URLs. It does not check borders, content, or AI-origin metadata and does not predict approval. For AI-generated images, retain the required provenance metadata in the file you submit. <a href="https://support.google.com/merchants/answer/6324350">Google’s main-image requirements</a>.</p></aside>
+</main></body></html>
